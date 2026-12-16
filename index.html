@@ -293,3 +293,83 @@ function searchMarketplace(){
 </script>
 </body>
 </html>
+
+/* GLOBAL WORK - Complete mobile layout fix */
+
+html, body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1120px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-inner > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 8vw, 48px);
+  overflow-wrap: break-word;
+}
+
+.hero p {
+  overflow-wrap: anywhere;
+}
+
+.searchbox {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.searchbox input {
+  min-width: 0;
+  width: 100%;
+}
+
+.searchbox button {
+  flex-shrink: 0;
+}
+
+.hero-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-stat {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-stat strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 620px) {
+  .category-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .gig-grid,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wrap {
+    width: 100%;
+    min-width: 0;
+  }
+}
