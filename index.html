@@ -1,1 +1,298 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOBAL WORK</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #1d2939; }
+    header { background: #102b50; color: white; padding: 18px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    header h1 { margin: 0; color: #39d5c0; }
+    nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    button { border: 0; border-radius: 7px; padding: 11px 15px; background: #167cba; color: white; font-weight: bold; cursor: pointer; }
+    nav button { background: #244365; }
+    button:hover { opacity: .88; }
+    .hero { text-align: center; padding: 65px 16px; color: white; background: linear-gradient(120deg, #102b50, #167cba); }
+    .hero h2 { font-size: clamp(27px, 5vw, 42px); margin: 0 0 12px; }
+    .hero p { line-height: 1.6; }
+    .container { max-width: 1100px; margin: 25px auto; padding: 0 15px; }
+    .panel { background: white; border-radius: 12px; padding: 22px; margin-bottom: 20px; box-shadow: 0 3px 14px #15223810; }
+    h2 { color: #163e67; }
+    h3 { color: #167cba; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .card, .item { border: 1px solid #e1e8f0; border-radius: 9px; padding: 16px; background: white; }
+    .item { margin: 10px 0; }
+    input, textarea, select { width: 100%; padding: 12px; margin: 7px 0 13px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; }
+    textarea { min-height: 85px; resize: vertical; }
+    .hidden { display: none !important; }
+    .primary { background: #087e72; }
+    .muted { color: #667085; font-size: 13px; }
+    footer { background: #102b50; color: white; text-align: center; padding: 25px; margin-top: 35px; }
+    @media (max-width: 600px) { header { align-items: flex-start; } nav button { padding: 9px 10px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GLOBAL WORK</h1>
+    <nav aria-label="Main navigation">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('jobs')">Jobs</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('orders')">Orders</button>
+      <button onclick="showPage('account')">Account</button>
+      <button onclick="showPage('admin')">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <div class="hero">
+        <h2>Work Globally. Earn Digitally.</h2>
+        <p>Find talented freelancers, discover jobs and grow your business worldwide.</p>
+        <button class="primary" onclick="showPage('jobs')">Explore Jobs</button>
+        <button onclick="showPage('account')">Join Now</button>
+      </div>
+      <div class="container">
+        <div class="panel">
+          <h2>Welcome to GLOBAL WORK</h2>
+          <p>A marketplace demo connecting clients and freelancers.</p>
+          <div class="cards">
+            <div class="card"><h3>Client Accounts</h3><p>Find freelancers for your projects.</p></div>
+            <div class="card"><h3>Freelancer Accounts</h3><p>Show your skills and find work.</p></div>
+            <div class="card"><h3>Jobs</h3><p>Browse and post job opportunities.</p></div>
+            <div class="card"><h3>Services</h3><p>Publish services you offer.</p></div>
+            <div class="card"><h3>Orders & Messages</h3><p>Keep basic demo order notes and messages.</p></div>
+            <div class="card"><h3>Admin Dashboard</h3><p>View demo activity counts.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section id="jobs" class="panel hidden">
+        <h2>Jobs</h2>
+        <input id="jobSearch" placeholder="Search jobs..." oninput="searchJobs()">
+        <h3>Post a Job</h3>
+        <input id="jobTitle" placeholder="Job title">
+        <input id="jobBudget" type="number" min="0" placeholder="Budget in USD">
+        <textarea id="jobDescription" placeholder="Describe the job"></textarea>
+        <button onclick="postJob()">Post Job</button>
+        <h3>Available Jobs</h3>
+        <div id="jobList">
+          <div class="item"><strong>Website Designer</strong><p>Design a professional website.</p><b>$100</b></div>
+          <div class="item"><strong>Content Writer</strong><p>Write quality website content.</p><b>$50</b></div>
+          <div class="item"><strong>Logo Designer</strong><p>Create a business logo.</p><b>$30</b></div>
+        </div>
+      </section>
+
+      <section id="services" class="panel hidden">
+        <h2>Services</h2>
+        <h3>Publish a Service</h3>
+        <input id="serviceName" placeholder="Service name">
+        <input id="servicePrice" type="number" min="0" placeholder="Price in USD">
+        <textarea id="serviceDescription" placeholder="Describe your service"></textarea>
+        <button onclick="addService()">Publish Service</button>
+        <h3>Available Services</h3>
+        <div id="serviceList">
+          <div class="item"><strong>Website Development</strong><p>Professional website creation.</p></div>
+          <div class="item"><strong>Graphic Design</strong><p>Logos, banners and designs.</p></div>
+          <div class="item"><strong>Digital Marketing</strong><p>Grow your online business.</p></div>
+        </div>
+      </section>
+
+      <section id="orders" class="panel hidden">
+        <h2>Orders & Messages</h2>
+        <h3>Create an Order Note</h3>
+        <input id="orderName" placeholder="Client or freelancer name">
+        <textarea id="orderDetails" placeholder="Order details"></textarea>
+        <button onclick="addOrder()">Add Order</button>
+        <div id="orderList"></div>
+        <hr>
+        <h3>Message Note</h3>
+        <input id="messageName" placeholder="Recipient name">
+        <textarea id="messageText" placeholder="Write your message"></textarea>
+        <button onclick="sendMessage()">Save Message</button>
+        <div id="messageList"></div>
+      </section>
+
+      <section id="account" class="panel hidden">
+        <h2>Create an Account (Demo)</h2>
+        <select id="accountType">
+          <option>Client Account</option>
+          <option>Freelancer Account</option>
+        </select>
+        <input id="userName" placeholder="Full name">
+        <input id="userEmail" type="email" placeholder="Email address">
+        <input id="userPassword" type="password" placeholder="Password (minimum 6 characters)">
+        <button onclick="registerUser()">Sign Up</button>
+        <hr>
+        <h3>Login (Demo)</h3>
+        <input id="loginEmail" type="email" placeholder="Email address">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <button onclick="demoLogin()">Login</button>
+        <p id="accountResult" aria-live="polite"></p>
+        <p class="muted">This is only a front-end demonstration. It does not create secure accounts or store passwords.</p>
+      </section>
+
+      <section id="admin" class="panel hidden">
+        <h2>Admin Dashboard (Demo)</h2>
+        <div class="cards">
+          <div class="card"><h3 id="totalJobs">3</h3><p>Jobs shown</p></div>
+          <div class="card"><h3 id="totalServices">3</h3><p>Services added</p></div>
+          <div class="card"><h3 id="totalOrders">0</h3><p>Order notes</p></div>
+          <div class="card"><h3 id="totalUsers">0</h3><p>Demo sign-ups</p></div>
+        </div>
+        <p class="muted">A real administrator login, database and server are not included yet.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <h2 style="color:#39d5c0">GLOBAL WORK</h2>
+    <p>Work Globally. Earn Digitally.</p>
+    <p>© 2026 GLOBAL WORK</p>
+  </footer>
+
+  <script>
+    let jobCount = 3, serviceCount = 3, orderCount = 0, userCount = 0;
+
+    function showPage(pageId) {
+      document.getElementById('home').classList.add('hidden');
+      document.querySelectorAll('.container > section').forEach(section => section.classList.add('hidden'));
+      document.getElementById(pageId).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function postJob() {
+      const title = document.getElementById('jobTitle').value.trim();
+      const budget = document.getElementById('jobBudget').value.trim();
+      const description = document.getElementById('jobDescription').value.trim();
+      if (!title || !budget || !description || Number(budget) < 0) {
+        alert('Please enter a job title, valid budget and description.');
+        return;
+      }
+      const item = document.createElement('div');
+      item.className = 'item';
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = description;
+      const price = document.createElement('b');
+      price.textContent = '$' + budget;
+      item.append(heading, paragraph, price);
+      document.getElementById('jobList').prepend(item);
+      jobCount++;
+      document.getElementById('totalJobs').textContent = jobCount;
+      document.getElementById('jobTitle').value = '';
+      document.getElementById('jobBudget').value = '';
+      document.getElementById('jobDescription').value = '';
+      alert('Job added to this demo page.');
+    }
+
+    function searchJobs() {
+      const query = document.getElementById('jobSearch').value.toLowerCase();
+      document.querySelectorAll('#jobList .item').forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function addService() {
+      const name = document.getElementById('serviceName').value.trim();
+      const price = document.getElementById('servicePrice').value.trim();
+      const description = document.getElementById('serviceDescription').value.trim();
+      if (!name || !price || !description || Number(price) < 0) {
+        alert('Please enter a service name, valid price and description.');
+        return;
+      }
+      const item = document.createElement('div');
+      item.className = 'item';
+      const heading = document.createElement('strong');
+      heading.textContent = name;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = description;
+      const cost = document.createElement('b');
+      cost.textContent = '$' + price;
+      item.append(heading, paragraph, cost);
+      document.getElementById('serviceList').prepend(item);
+      serviceCount++;
+      document.getElementById('totalServices').textContent = serviceCount;
+      document.getElementById('serviceName').value = '';
+      document.getElementById('servicePrice').value = '';
+      document.getElementById('serviceDescription').value = '';
+      alert('Service added to this demo page.');
+    }
+
+    function addOrder() {
+      const name = document.getElementById('orderName').value.trim();
+      const details = document.getElementById('orderDetails').value.trim();
+      if (!name || !details) {
+        alert('Please enter a name and order details.');
+        return;
+      }
+      const item = document.createElement('div');
+      item.className = 'item';
+      const heading = document.createElement('strong');
+      heading.textContent = 'Order: ' + name;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = details;
+      item.append(heading, paragraph);
+      document.getElementById('orderList').prepend(item);
+      orderCount++;
+      document.getElementById('totalOrders').textContent = orderCount;
+      document.getElementById('orderName').value = '';
+      document.getElementById('orderDetails').value = '';
+    }
+
+    function sendMessage() {
+      const name = document.getElementById('messageName').value.trim();
+      const message = document.getElementById('messageText').value.trim();
+      if (!name || !message) {
+        alert('Please enter a recipient and message.');
+        return;
+      }
+      const item = document.createElement('div');
+      item.className = 'item';
+      const heading = document.createElement('strong');
+      heading.textContent = 'To: ' + name;
+      const paragraph = document.createElement('p');
+      paragraph.textContent = message;
+      item.append(heading, paragraph);
+      document.getElementById('messageList').prepend(item);
+      document.getElementById('messageName').value = '';
+      document.getElementById('messageText').value = '';
+    }
+
+    function registerUser() {
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const password = document.getElementById('userPassword').value;
+      const type = document.getElementById('accountType').value;
+      if (!name || !email || !password) {
+        alert('Please fill in all account fields.');
+        return;
+      }
+      if (password.length < 6) {
+        alert('Password must contain at least 6 characters.');
+        return;
+      }
+      userCount++;
+      document.getElementById('totalUsers').textContent = userCount;
+      document.getElementById('accountResult').textContent =
+        'Demo sign-up completed for ' + name + ' (' + type + '). No real account was created.';
+    }
+
+    function demoLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) {
+        alert('Please enter your email and password.');
+        return;
+      }
+      document.getElementById('accountResult').textContent =
+        'Demo login form received. Real login is not connected yet.';
+    }
+  </script>
+</body>
+</html>
 
